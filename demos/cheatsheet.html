@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <!--
-  纸 · Paper 模板 —— 费曼讲解 (feynman)
+  纸 · Paper 模板 —— 速查表 / 知识卡 (cheatsheet)
   ─────────────────────────────────────────────────────────────
   用法：
   1. 复制本文件到 src/notes/<标题>.html
@@ -8,12 +8,13 @@
   3. 换纸张样式：改 <body data-paper="grid"> 的值 → grid | dots | lines | blank
   4. 打开后点工具栏「🖨 打印·导出 PDF」，在打印对话框勾选「背景图形 / Background graphics」
   打印要点：所见即所打 (210×297mm)，内容务必落在一页内（超出时工具栏会出现 ⚠ 提示）。
+  本模板为「速查表 / 知识卡」版式：双栏紧凑知识卡，适合一页纸参考手册。
 -->
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>费曼讲解 · 一页纸</title>
+<title>速查表 · 一页纸</title>
 
 <!-- 手写字体：国内可访问的 loli.net 镜像（中文 Ma Shan Zheng / Zhi Mang Xing，英文 Kalam / Caveat） -->
 <link rel="preconnect" href="https://fonts.loli.net">
@@ -353,34 +354,52 @@ html.overflow .fit-ok{ display:none; }
 }
 
 /* ============================================================
-   ↓↓↓ 以下是「费曼讲解」专属版式（可改） ↓↓↓
+   ↓↓↓ 以下是「速查表 / 知识卡」专属版式（可改） ↓↓↓
    ============================================================ */
 .head{ display:flex; justify-content:space-between; align-items:flex-end;
-  border-bottom:2.4px solid var(--ink); padding-bottom:8px; margin-bottom:14px; }
+  border-bottom:2.4px solid var(--ink); padding-bottom:8px; margin-bottom:10px; }
 .head .title{ font-family:'Zhi Mang Xing','Caveat',cursive;
   font-size:3.1rem; line-height:1.05; margin:0; }
 .head .meta{ text-align:right; color:var(--pencil); font-size:.95rem; line-height:1.4; }
-.lead{ font-size:1.18rem; color:var(--ink-soft); margin:0 0 14px; }
+.lead{ font-size:1.08rem; color:var(--ink-soft); margin:0 0 12px; }
 
-section{ margin-bottom:13px; }
-.s-head{ display:flex; align-items:center; gap:.5em; margin:0 0 7px;
-  font-family:'Zhi Mang Xing','Caveat',cursive; font-size:1.5rem; }
+/* ---------- 双栏知识卡网格 ---------- */
+.cards{ column-count:2; column-gap:14px; margin-top:10px; }
+.card{ break-inside:avoid; margin:0 0 12px;
+  border:2.2px solid var(--ink);
+  border-radius:225px 14px 255px 14px/14px 255px 14px 225px;
+  padding:.5em .85em .65em; background:rgba(255,255,255,.32); }
+.card.red{ border-color:var(--red); }
+.card.blue{ border-color:var(--blue); }
+.card h3{ margin:.05em 0 .4em;
+  font-family:'Zhi Mang Xing','Caveat',cursive; font-size:1.32rem;
+  display:flex; align-items:center; gap:.4em; }
 
-.points{ list-style:none; margin:0; padding:0; }
-.points li{ position:relative; padding-left:1.7em; margin:.34em 0; }
-.points li::before{ content:"✓"; position:absolute; left:0; color:var(--blue);
-  font-weight:700; }
+/* 卡内紧凑列表：去掉项目符号缩进，紧贴排版 */
+.card .points{ list-style:none; margin:0; padding:0; }
+.card .points li{ position:relative; padding-left:1.25em; margin:.2em 0;
+  line-height:1.42; }
+.card .points li::before{ content:"›"; position:absolute; left:0;
+  color:var(--blue); font-weight:700; }
 
-.gap-box{ border:2.4px dashed var(--red); border-radius:225px 14px 255px 14px/14px 255px 14px 225px;
-  padding:.6em 1em; background:rgba(210,75,62,.05); }
+/* 属性 → 取值 双列迷你表 */
+.kv{ display:grid; grid-template-columns:auto 1fr; gap:.18em .6em;
+  align-items:baseline; margin:.15em 0; }
+.kv .k{ color:var(--ink-soft); white-space:nowrap; }
+.kv code{ white-space:nowrap; }
 
-.summary{ margin-top:6px; display:flex; gap:.7em; align-items:center;
-  background:#fff6a8; padding:.85em 1.1em; box-shadow:1px 2px 6px rgba(0,0,0,.12);
-  transform:rotate(-.5deg); }
-.summary .lbl{ font-family:'Caveat',cursive; font-size:1.5rem; color:var(--red);
-  flex:0 0 auto; }
-.summary .txt{ font-size:1.18rem; }
+.card code{ font-size:.8em; }
+.card pre{ font-size:.76em; margin:.3em 0; }
+
+/* 口诀卡：便利贴风格，跨双栏不分割 */
+.mantra{ break-inside:avoid; margin:0 0 0;
+  background:#fff6a8; padding:.7em 1em;
+  box-shadow:1px 2px 6px rgba(0,0,0,.12); transform:rotate(-.5deg); }
+.mantra h3{ margin:0 0 .25em; font-family:'Zhi Mang Xing','Caveat',cursive;
+  font-size:1.3rem; color:var(--red); display:flex; align-items:center; gap:.4em; }
+.mantra p{ margin:.1em 0; font-size:1.05rem; line-height:1.5; }
 </style>
+<style>.toolbar{display:none!important}.page{box-shadow:none!important;margin:0 auto!important}body{padding:0!important;background:transparent!important}</style>
 </head>
 
 <body data-paper="grid">
@@ -412,50 +431,87 @@ section{ margin-bottom:13px; }
 
   <!-- ★内容槽：标题区 -->
   <div class="head">
-    <h1 class="title">闭包 Closure</h1>
-    <div class="meta">费曼讲解<br>FEYNMAN ONE-PAGER<br>2026·06</div>
+    <h1 class="title">Flexbox 速查表</h1>
+    <div class="meta">速查表<br>CHEAT SHEET<br>2026·06</div>
   </div>
-  <p class="lead">用最笨的大白话，把「闭包」讲到我妈也能听懂。</p>
+  <p class="lead">弹性盒布局一页纸：容器属性 · 子项属性 · 常用配方 · 记忆口诀。</p>
 
-  <!-- ★内容槽：① 这是什么 -->
-  <section>
-    <div class="s-head"><span class="badge">1</span> 这是什么？（一句话）</div>
-    <div class="sketch-box">
-      函数<span class="hl">记住了它出生的地方</span>。哪怕离开了那个房间，它依然能拿到房间里的东西 ——
-      <span class="red">这就是闭包</span>：一个函数 + 它能访问的外层变量。
+  <!-- ★内容槽：双栏知识卡 -->
+  <div class="cards">
+
+    <!-- 卡 1：容器·主轴 -->
+    <div class="card">
+      <h3><span class="badge">1</span> 容器 · 主轴</h3>
+      <div class="kv">
+        <span class="k">开启</span><span><code>display:flex</code></span>
+        <span class="k">方向</span><span><code>flex-direction:</code> <span class="hl">row</span>｜column｜row-reverse</span>
+        <span class="k">主轴对齐</span><span><code>justify-content:</code></span>
+      </div>
+      <ul class="points">
+        <li><code>flex-start</code>｜<code>center</code>｜<code>flex-end</code></li>
+        <li><span class="hl">space-between</span>｜<code>space-around</code>｜<code>space-evenly</code></li>
+      </ul>
     </div>
-  </section>
 
-  <!-- ★内容槽：② 像什么（类比） -->
-  <section>
-    <div class="s-head"><span class="badge blue">2</span> 像什么？（类比）</div>
-    <p style="margin:.2em 0;">像你出门时<span class="hl mint">随身带的背包</span>。背包里装着家里拿的东西，
-    走到天涯海角，伸手进背包还是能掏出来。函数就是那个人，<span class="uline">背包就是闭包</span>。</p>
-  </section>
-
-  <!-- ★内容槽：③ 关键要点 -->
-  <section>
-    <div class="s-head"><span class="badge ink">3</span> 关键要点</div>
-    <ul class="points">
-      <li>内层函数引用了外层函数的变量，外层执行完，变量<span class="hl">也不会被回收</span>。</li>
-      <li>每次调用外层函数，都会生成<span class="blue">一个全新的背包</span>（独立作用域）。</li>
-      <li>常见用途：数据私有化、函数工厂、回调里记住状态、防抖节流。</li>
-    </ul>
-  </section>
-
-  <!-- ★内容槽：④ 卡壳的地方（红批，写下还没懂的） -->
-  <section>
-    <div class="s-head"><span class="badge">?</span> 我还卡在哪？</div>
-    <div class="gap-box">
-      <span class="red">？</span> 闭包到底会不会造成内存泄漏？什么时候该手动 <code>= null</code> 解除引用？
-      —— <span class="soft">下一张纸专门讲这个。</span>
+    <!-- 卡 2：容器·交叉轴 -->
+    <div class="card blue">
+      <h3><span class="badge blue">2</span> 容器 · 交叉轴</h3>
+      <div class="kv">
+        <span class="k">交叉对齐</span><span><code>align-items:</code></span>
+      </div>
+      <ul class="points">
+        <li><span class="hl mint">stretch</span>（默认）｜<code>center</code>｜<code>baseline</code></li>
+        <li><code>flex-start</code>｜<code>flex-end</code></li>
+      </ul>
+      <div class="kv">
+        <span class="k">换行</span><span><code>flex-wrap:</code> nowrap｜<span class="hl">wrap</span></span>
+        <span class="k">多行对齐</span><span><code>align-content</code>（仅多行生效）</span>
+      </div>
     </div>
-  </section>
 
-  <!-- ★内容槽：一句话总结 -->
-  <div class="summary">
-    <span class="lbl">总结</span>
-    <span class="txt">闭包 = <b>函数</b> 背着 <b>它能看到的外层变量</b> 一起走。</span>
+    <!-- 卡 3：子项属性 -->
+    <div class="card">
+      <h3><span class="badge ink">3</span> 子项 Item</h3>
+      <div class="kv">
+        <span class="k">放大</span><span><code>flex-grow</code> 剩余空间占比</span>
+        <span class="k">收缩</span><span><code>flex-shrink</code> 溢出收缩比</span>
+        <span class="k">基准</span><span><code>flex-basis</code> 初始尺寸</span>
+        <span class="k">简写</span><span><span class="hl">flex:1</span> = <code>1 1 0</code></span>
+        <span class="k">单项对齐</span><span><code>align-self</code> 覆盖交叉轴</span>
+        <span class="k">排序</span><span><code>order</code> 越小越靠前</span>
+      </div>
+    </div>
+
+    <!-- 卡 4：居中三连 -->
+    <div class="card red">
+      <h3><span class="badge">★</span> 居中三连</h3>
+      <p style="margin:.15em 0 .35em;"><span class="uline">水平 + 垂直完美居中</span>：</p>
+<pre>.box {
+  display: flex;
+  justify-content: center; /* 水平 */
+  align-items: center;     /* 垂直 */
+}</pre>
+    </div>
+
+    <!-- 卡 5：常用配方 -->
+    <div class="card">
+      <h3><span class="badge blue">4</span> 常用配方</h3>
+      <ul class="points">
+        <li>两端对齐 → <code>justify-content:<span class="red">space-between</span></code></li>
+        <li>子项等分 → 每项 <span class="hl">flex:1</span></li>
+        <li>单项推到最右 → <code>margin-left:<span class="blue">auto</span></code></li>
+        <li>竖向排列 → <code>flex-direction:column</code></li>
+        <li>项间留白 → 容器 <code>gap:12px</code></li>
+      </ul>
+    </div>
+
+    <!-- 卡 6：记忆口诀（便利贴，压在双栏底部） -->
+    <div class="mantra">
+      <h3>🖍 口诀</h3>
+      <p>主轴 <span class="hl">justify-content</span>，交叉轴 <span class="hl mint">align-items</span>。</p>
+      <p><code>flex:1</code> 抢空间，<code>margin:auto</code> 推到边。</p>
+    </div>
+
   </div>
 
 </div>

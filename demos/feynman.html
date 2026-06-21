@@ -1,20 +1,19 @@
 <!DOCTYPE html>
 <!--
-  纸 · Paper 模板 —— 康奈尔笔记 (cornell)
+  纸 · Paper 模板 —— 费曼讲解 (feynman)
   ─────────────────────────────────────────────────────────────
   用法：
   1. 复制本文件到 src/notes/<标题>.html
   2. 只改 <body> 里标了 “★内容槽” 的地方，<style> 与 <script> 原样保留
-  3. 换纸张样式：改 <body data-paper="lines"> 的值 → grid | dots | lines | blank（横线纸最像康奈尔笔记本）
+  3. 换纸张样式：改 <body data-paper="grid"> 的值 → grid | dots | lines | blank
   4. 打开后点工具栏「🖨 打印·导出 PDF」，在打印对话框勾选「背景图形 / Background graphics」
   打印要点：所见即所打 (210×297mm)，内容务必落在一页内（超出时工具栏会出现 ⚠ 提示）。
-  康奈尔结构：左「线索栏」写关键词/问题（红笔提问），右「笔记栏」写详细答案，底部「总结」一两句话收口。
 -->
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>康奈尔笔记 · 一页纸</title>
+<title>费曼讲解 · 一页纸</title>
 
 <!-- 手写字体：国内可访问的 loli.net 镜像（中文 Ma Shan Zheng / Zhi Mang Xing，英文 Kalam / Caveat） -->
 <link rel="preconnect" href="https://fonts.loli.net">
@@ -354,50 +353,38 @@ html.overflow .fit-ok{ display:none; }
 }
 
 /* ============================================================
-   ↓↓↓ 以下是「康奈尔笔记」专属版式（可改） ↓↓↓
+   ↓↓↓ 以下是「费曼讲解」专属版式（可改） ↓↓↓
    ============================================================ */
 .head{ display:flex; justify-content:space-between; align-items:flex-end;
-  border-bottom:2.4px solid var(--ink); padding-bottom:8px; margin-bottom:12px; }
+  border-bottom:2.4px solid var(--ink); padding-bottom:8px; margin-bottom:14px; }
 .head .title{ font-family:'Zhi Mang Xing','Caveat',cursive;
   font-size:3.1rem; line-height:1.05; margin:0; }
 .head .meta{ text-align:right; color:var(--pencil); font-size:.95rem; line-height:1.4; }
-.lead{ font-size:1.15rem; color:var(--ink-soft); margin:0 0 14px; }
+.lead{ font-size:1.18rem; color:var(--ink-soft); margin:0 0 14px; }
 
-/* ---- 康奈尔三区：线索栏 + 笔记栏 + 总结带 ---- */
-.cornell{ display:grid; grid-template-columns:30% 1fr; gap:0;
-  border-top:2.4px solid var(--ink); padding-top:12px; }
+section{ margin-bottom:13px; }
+.s-head{ display:flex; align-items:center; gap:.5em; margin:0 0 7px;
+  font-family:'Zhi Mang Xing','Caveat',cursive; font-size:1.5rem; }
 
-/* 线索栏（左 ~30%）：红笔关键词 / 提问，用来唤起回忆 */
-.cue{ border-right:2.4px dashed var(--red); padding:0 16px 0 0; }
-.cue .row{ margin:0 0 14px; }
-.cue h3{ margin:.1em 0 .25em; font-family:'Zhi Mang Xing','Caveat',cursive;
-  font-size:1.32rem; line-height:1.15; color:var(--red);
-  display:flex; align-items:baseline; gap:.4em; }
-.cue .q{ display:block; color:var(--ink-soft); font-size:.95rem; line-height:1.35;
-  margin-top:.1em; }
-.cue .tag{ display:inline-block; margin:.2em .3em 0 0; }
-
-/* 笔记栏（右 ~70%）：详细答案 */
-.notes{ padding:0 0 0 18px; }
-.notes .row{ margin:0 0 12px; }
-.notes .row:last-child{ margin-bottom:0; }
-.notes p{ margin:.2em 0; }
-
-.points{ list-style:none; margin:.15em 0; padding:0; }
-.points li{ position:relative; padding-left:1.6em; margin:.3em 0; }
+.points{ list-style:none; margin:0; padding:0; }
+.points li{ position:relative; padding-left:1.7em; margin:.34em 0; }
 .points li::before{ content:"✓"; position:absolute; left:0; color:var(--blue);
   font-weight:700; }
 
-/* 总结带（底部满宽）：一两句话收口 */
-.summary-band{ margin-top:14px; border-top:2.4px solid var(--ink); padding-top:10px;
-  display:flex; gap:.7em; align-items:flex-start; }
-.summary-band .lbl{ font-family:'Caveat',cursive; font-size:1.5rem; color:var(--red);
+.gap-box{ border:2.4px dashed var(--red); border-radius:225px 14px 255px 14px/14px 255px 14px 225px;
+  padding:.6em 1em; background:rgba(210,75,62,.05); }
+
+.summary{ margin-top:6px; display:flex; gap:.7em; align-items:center;
+  background:#fff6a8; padding:.85em 1.1em; box-shadow:1px 2px 6px rgba(0,0,0,.12);
+  transform:rotate(-.5deg); }
+.summary .lbl{ font-family:'Caveat',cursive; font-size:1.5rem; color:var(--red);
   flex:0 0 auto; }
-.summary-band .txt{ font-size:1.12rem; line-height:1.5; }
+.summary .txt{ font-size:1.18rem; }
 </style>
+<style>.toolbar{display:none!important}.page{box-shadow:none!important;margin:0 auto!important}body{padding:0!important;background:transparent!important}</style>
 </head>
 
-<body data-paper="lines">
+<body data-paper="grid">
 
 <!-- 工具栏（打印时隐藏） -->
 <div class="toolbar no-print">
@@ -426,81 +413,50 @@ html.overflow .fit-ok{ display:none; }
 
   <!-- ★内容槽：标题区 -->
   <div class="head">
-    <h1 class="title">HTTP 缓存机制</h1>
-    <div class="meta">康奈尔笔记<br>CORNELL NOTES<br>2026·06</div>
+    <h1 class="title">闭包 Closure</h1>
+    <div class="meta">费曼讲解<br>FEYNMAN ONE-PAGER<br>2026·06</div>
   </div>
-  <p class="lead">浏览器拿到一个资源后，下次还要不要重新下？这张纸把缓存的来龙去脉讲清。</p>
+  <p class="lead">用最笨的大白话，把「闭包」讲到我妈也能听懂。</p>
 
-  <!-- ★内容槽：康奈尔双栏主体（左线索 + 右笔记，逐行对齐） -->
-  <div class="cornell">
-
-    <!-- 线索栏：红笔关键词 / 提问 -->
-    <div class="cue">
-      <div class="row">
-        <h3><span class="badge">?</span> 为什么要缓存？</h3>
-        <span class="q">省带宽、降延迟、减服务器压力。</span>
-      </div>
-      <div class="row">
-        <h3>强缓存</h3>
-        <span class="q"><span class="tag"><code>Cache-Control</code></span><span class="tag"><code>Expires</code></span> 命中后还发请求吗？</span>
-      </div>
-      <div class="row">
-        <h3>协商缓存</h3>
-        <span class="q"><span class="tag"><code>ETag</code></span><span class="tag"><code>Last-Modified</code></span> 304 是什么意思？</span>
-      </div>
-      <div class="row">
-        <h3>命中顺序？</h3>
-        <span class="q">先看谁、再看谁、最后才真请求？</span>
-      </div>
-      <div class="row">
-        <h3>实战配置？</h3>
-        <span class="q">HTML 和带 hash 的静态资源，缓存策略一样吗？</span>
-      </div>
+  <!-- ★内容槽：① 这是什么 -->
+  <section>
+    <div class="s-head"><span class="badge">1</span> 这是什么？（一句话）</div>
+    <div class="sketch-box">
+      函数<span class="hl">记住了它出生的地方</span>。哪怕离开了那个房间，它依然能拿到房间里的东西 ——
+      <span class="red">这就是闭包</span>：一个函数 + 它能访问的外层变量。
     </div>
+  </section>
 
-    <!-- 笔记栏：详细答案 -->
-    <div class="notes">
-      <div class="row">
-        <p>缓存的本质是<span class="hl">少发请求、少传字节</span>。浏览器把资源连同一组「保质期 / 指纹」信息一起存到本地，下次按规则决定要不要复用。</p>
-      </div>
+  <!-- ★内容槽：② 像什么（类比） -->
+  <section>
+    <div class="s-head"><span class="badge blue">2</span> 像什么？（类比）</div>
+    <p style="margin:.2em 0;">像你出门时<span class="hl mint">随身带的背包</span>。背包里装着家里拿的东西，
+    走到天涯海角，伸手进背包还是能掏出来。函数就是那个人，<span class="uline">背包就是闭包</span>。</p>
+  </section>
 
-      <div class="row">
-        <p><b class="red">强缓存</b>：在有效期内，浏览器<span class="hl">直接用本地副本，根本不发请求</span>（Network 显示 <code>from disk cache</code>）。响应头里：</p>
-        <pre>Cache-Control: max-age=31536000
-Expires: Wed, 21 Oct 2026 07:28:00 GMT</pre>
-        <p class="soft" style="font-size:.92rem;"><code>Cache-Control</code> 优先级高于老的 <code>Expires</code>。</p>
-      </div>
+  <!-- ★内容槽：③ 关键要点 -->
+  <section>
+    <div class="s-head"><span class="badge ink">3</span> 关键要点</div>
+    <ul class="points">
+      <li>内层函数引用了外层函数的变量，外层执行完，变量<span class="hl">也不会被回收</span>。</li>
+      <li>每次调用外层函数，都会生成<span class="blue">一个全新的背包</span>（独立作用域）。</li>
+      <li>常见用途：数据私有化、函数工厂、回调里记住状态、防抖节流。</li>
+    </ul>
+  </section>
 
-      <div class="row">
-        <p><b class="red">协商缓存</b>：强缓存过期后，浏览器<span class="hl mint">仍发请求</span>，但带上指纹问服务器「变了没」：</p>
-        <pre>If-None-Match: "abc123"        ← 对应 ETag
-If-Modified-Since: Wed, 21...  ← 对应 Last-Modified</pre>
-        <p>没变 → 返回 <code>304 Not Modified</code>，<span class="uline">不传 body，直接用本地</span>；变了 → 返回 <code>200</code> + 新内容。</p>
-      </div>
-
-      <div class="row">
-        <p><b class="red">命中顺序</b>：</p>
-        <ul class="points">
-          <li>先查<b>强缓存</b> → 命中就直接用，零请求。</li>
-          <li>未命中 → 走<b>协商缓存</b>，发请求换 304 / 200。</li>
-          <li>都没有 → 才是一次<b>真正的网络请求</b>。</li>
-        </ul>
-      </div>
-
-      <div class="row">
-        <div class="sketch-box red" style="padding:.45em .9em;">
-          <b>实战</b>：入口 <code>HTML</code> 用 <span class="hl pink">no-cache</span>（每次协商，保证拿到最新）；带 hash 的 <code>JS/CSS</code> 用 <code>max-age=31536000, immutable</code> 长期强缓存——内容变了文件名（hash）就变，天然不冲突。
-        </div>
-      </div>
+  <!-- ★内容槽：④ 卡壳的地方（红批，写下还没懂的） -->
+  <section>
+    <div class="s-head"><span class="badge">?</span> 我还卡在哪？</div>
+    <div class="gap-box">
+      <span class="red">？</span> 闭包到底会不会造成内存泄漏？什么时候该手动 <code>= null</code> 解除引用？
+      —— <span class="soft">下一张纸专门讲这个。</span>
     </div>
+  </section>
 
-  </div>
-
-  <!-- ★内容槽：总结带（满宽收口） -->
-  <div class="summary-band">
+  <!-- ★内容槽：一句话总结 -->
+  <div class="summary">
     <span class="lbl">总结</span>
-    <span class="txt"><b class="red">强缓存比快慢、协商缓存比新旧</b>：先用强缓存零请求，过期再协商换 304。
-    <b>hash 文件长缓存、入口 HTML 不缓存</b>，是兼顾性能与更新的黄金组合。</span>
+    <span class="txt">闭包 = <b>函数</b> 背着 <b>它能看到的外层变量</b> 一起走。</span>
   </div>
 
 </div>
