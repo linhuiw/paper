@@ -1,0 +1,14 @@
+{
+  "name": "paper",
+  "displayName": "纸 · Paper",
+  "version": "1.0.0",
+  "description": "把一个知识浓缩到一页可打印的手写风 A4 纸：费曼讲解 / 康奈尔笔记 / 思维速记 / 速查表，四种纸张，所见即所打。",
+  "author": { "name": "linhuiw" },
+  "homepage": "https://github.com/linhuiw/paper",
+  "repository": "https://github.com/linhuiw/paper",
+  "keywords": [
+    "一页纸", "手写", "板书", "费曼", "康奈尔笔记", "速查表", "思维导图", "打印",
+    "handwritten", "one-page", "cheatsheet", "knowledge-sheet"
+  ],
+  "skills": "./.claude/skills/"
+}
