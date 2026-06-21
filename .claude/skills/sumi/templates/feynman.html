@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<!--
+  墨 · Sumi 模板 —— 费曼讲解 (feynman)
+  ─────────────────────────────────────────────────────────────
+  用法：
+  1. 复制本文件到 src/notes/<标题>.html
+  2. 只改 <body> 里标了 “★内容槽” 的地方，<style> 与 <script> 原样保留
+  3. 换纸张样式：改 <body data-paper="grid"> 的值 → grid | dots | lines | blank
+  4. 打开后点工具栏「🖨 打印·导出 PDF」，在打印对话框勾选「背景图形 / Background graphics」
+  打印要点：所见即所打 (210×297mm)，内容务必落在一页内（超出时工具栏会出现 ⚠ 提示）。
+-->
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>费曼讲解 · 一页纸</title>
+
+<!-- 手写字体：国内可访问的 loli.net 镜像（中文 Ma Shan Zheng / Zhi Mang Xing，英文 Kalam / Caveat） -->
+<link rel="preconnect" href="https://fonts.loli.net">
+<link rel="preconnect" href="https://gstatic.loli.net" crossorigin>
+<link href="https://fonts.loli.net/css2?family=Caveat:wght@400;700&family=Kalam:wght@300;400;700&family=Long+Cang&family=Ma+Shan+Zheng&family=Patrick+Hand&family=Zhi+Mang+Xing&display=swap" rel="stylesheet">
+
+<style>
+/* ============================================================
+   墨 · Sumi —— 共享设计系统（四个模板通用，请原样保留）
+   ============================================================ */
+:root{
+  /* 墨色板书配色 */
+  --paper:#fbf9f3;            /* 纸面：暖白 */
+  --ink:#2b3340;             /* 主墨色 */
+  --ink-soft:#5b6473;        /* 次级灰墨 */
+  --red:#d24b3e;             /* 红批 / 重点 */
+  --blue:#2f6db5;            /* 蓝笔 */
+  --pencil:#8a8f99;          /* 铅笔灰 */
+  --hl:rgba(255,214,72,.55); /* 荧光黄 */
+  --hl-pink:rgba(255,138,170,.42);
+  --hl-mint:rgba(120,222,170,.45);
+  --rule:rgba(70,92,120,.16);     /* 纸张纹理：淡蓝灰 */
+  --rule-strong:rgba(70,92,120,.30);
+  --margin-red:rgba(210,75,62,.42);/* 横线纸左侧页边红线 */
+}
+
+*{ box-sizing:border-box; }
+
+html,body{ margin:0; padding:0; }
+body{
+  background:#e9e6dd;                 /* 屏幕上 A4 外的桌面底色 */
+  font-family:'Kalam','Ma Shan Zheng','Patrick Hand',cursive;
+  color:var(--ink);
+  -webkit-font-smoothing:antialiased;
+  padding:28px 0 56px;
+}
+
+/* ---------- 精确 A4 画布：屏幕尺寸 = 打印尺寸 ---------- */
+.page{
+  width:210mm;
+  min-height:297mm;
+  margin:0 auto;
+  background-color:var(--paper);
+  padding:16mm 16mm 14mm;            /* 内容安全区，避开打印机物理裁切 */
+  position:relative;
+  overflow:hidden;
+  box-shadow:0 6px 34px rgba(40,40,40,.20);
+  font-size:15.5px;
+  line-height:1.55;
+}
+
+/* ---------- 纸张纹理（纯 CSS，data-paper 一键切换，纹理铺满到纸边） ---------- */
+body[data-paper="grid"] .page{
+  background-image:
+    linear-gradient(var(--rule) 1px, transparent 1px),
+    linear-gradient(90deg, var(--rule) 1px, transparent 1px);
+  background-size:6mm 6mm;
+}
+body[data-paper="dots"] .page{
+  background-image:radial-gradient(var(--rule-strong) 1.1px, transparent 1.4px);
+  background-size:6mm 6mm;
+}
+body[data-paper="lines"] .page{
+  background-image:repeating-linear-gradient(
+      transparent, transparent calc(8mm - 1px),
+      var(--rule) calc(8mm - 1px), var(--rule) 8mm);
+  background-position:0 8mm;
+}
+/* 横线纸左侧页边红线 */
+body[data-paper="lines"] .page::before{
+  content:""; position:absolute; top:0; bottom:0; left:20mm;
+  width:1.5px; background:var(--margin-red);
+}
+body[data-paper="blank"] .page{ background-image:none; }
+
+/* ============================================================
+   手绘套件（静态、可打印）
+   ============================================================ */
+/* 潦草手绘边框：不规则 border-radius 制造手感 */
+.sketch-box{
+  border:2.4px solid var(--ink);
+  border-radius:255px 14px 225px 14px/14px 225px 14px 255px;
+  padding:.6em 1em;
+  background:rgba(255,255,255,.32);
+}
+.sketch-box.red{ border-color:var(--red); }
+.sketch-box.blue{ border-color:var(--blue); }
+
+/* 荧光笔涂抹 */
+.hl{ background:var(--hl); padding:0 .12em; border-radius:.15em; }
+.hl.pink{ background:var(--hl-pink); }
+.hl.mint{ background:var(--hl-mint); }
+
+/* 波浪手绘下划线 */
+.uline{
+  background-image:linear-gradient(transparent 92%, var(--red) 92%);
+  background-repeat:no-repeat; background-size:100% 100%;
+  padding-bottom:.04em;
+}
+.uline.wave{
+  background:none;
+  text-decoration:underline wavy var(--red);
+  text-underline-offset:3px; text-decoration-thickness:1.4px;
+}
+
+/* 手绘圈号徽标（不规则圆） */
+.badge{
+  display:inline-flex; width:1.65em; height:1.65em; flex:0 0 auto;
+  align-items:center; justify-content:center;
+  border:2.4px solid var(--red); color:var(--red);
+  border-radius:60% 40% 55% 45%/48% 55% 45% 52%;
+  font-family:'Caveat','Zhi Mang Xing',cursive; font-weight:700;
+  font-size:.92em; line-height:1;
+}
+.badge.ink{ border-color:var(--ink); color:var(--ink); }
+.badge.blue{ border-color:var(--blue); color:var(--blue); }
+
+/* 便利贴 */
+.sticky{
+  background:#fff6a8; padding:.7em 1em; position:relative;
+  box-shadow:1px 2px 6px rgba(0,0,0,.14);
+  transform:rotate(-1.2deg);
+}
+.sticky.mint{ background:#c8f3d8; }
+.sticky.pink{ background:#ffd6e2; }
+
+/* 和纸胶带 */
+.tape{
+  display:inline-block; padding:.2em 1.1em;
+  background:repeating-linear-gradient(45deg,
+     rgba(120,200,210,.55) 0 7px, rgba(120,200,210,.35) 7px 14px);
+  transform:rotate(-1.5deg); color:var(--ink);
+  font-family:'Caveat','Zhi Mang Xing',cursive;
+}
+
+/* 潦草分割线（内联 SVG） */
+.divider{ display:block; width:100%; height:12px; margin:.4em 0;
+  color:var(--ink-soft); opacity:.7; }
+
+/* 代码 / 等宽（速查表常用） */
+code,kbd{ font-family:ui-monospace,'SF Mono',Menlo,Consolas,monospace;
+  font-size:.86em; background:rgba(70,92,120,.10); padding:.06em .35em;
+  border-radius:.25em; color:#36506b; }
+pre{ font-family:ui-monospace,Menlo,Consolas,monospace; font-size:.82em;
+  background:rgba(70,92,120,.08); border-left:3px solid var(--blue);
+  padding:.55em .7em; border-radius:.25em; margin:.3em 0; line-height:1.45;
+  white-space:pre-wrap; }
+
+/* 手写标题与文本 */
+.hand-xl{ font-family:'Zhi Mang Xing','Caveat',cursive; }
+.kicker{ font-family:'Caveat','Long Cang',cursive; letter-spacing:.06em;
+  color:var(--pencil); text-transform:uppercase; font-size:1.05rem; }
+.red{ color:var(--red); }
+.blue{ color:var(--blue); }
+.soft{ color:var(--ink-soft); }
+
+/* ============================================================
+   徐静蕾手写体（方正静蕾简体）—— 可选字体
+   命中本机已安装的方正静蕾则用原体；没装则回退马善政等手写体。
+   方正静蕾是商用字体，不可热链 CDN，故仅用 local()。
+   ============================================================ */
+@font-face{
+  font-family:"Xu Jinglei";
+  src:local("FZJingLeiS-R-GB"),local("FZJingLeiS--GB1-0"),local("FZJLJW--GB1-0"),
+      local("方正静蕾简体"),local("方正静蕾"),local("FZJingLei");
+  font-display:swap;
+}
+body[data-font="jinglei"]{
+  font-family:"Xu Jinglei","方正静蕾简体","FZJingLeiS-R-GB","Ma Shan Zheng","STKaiti","KaiTi",cursive;
+}
+body[data-font="jinglei"] .head .title,
+body[data-font="jinglei"] .s-head,
+body[data-font="jinglei"] .b-head,
+body[data-font="jinglei"] .hand-xl{
+  font-family:"Xu Jinglei","方正静蕾简体","FZJingLeiS-R-GB","Caveat","Zhi Mang Xing",cursive;
+}
+/* ============================================================
+   草稿感 / 随手乱写模式（body[data-mode="draft"]，默认整洁态零影响）
+   只旋转「块容器」，正文 p/li 不旋转，保证可读；纯 CSS，可打印。
+   ============================================================ */
+/* 整页极轻微歪一点（打印时归零，防贴边）+ 手写墨色更“洇” */
+body[data-mode="draft"] .page{ transform:rotate(-0.35deg); transform-origin:50% 30%; }
+body[data-mode="draft"]{ --ink-bleed:0.4px 0.4px 0.45px rgba(43,51,64,.18); }
+body[data-mode="draft"] .head .title,
+body[data-mode="draft"] .s-head,
+body[data-mode="draft"] .b-head,
+body[data-mode="draft"] .hand-xl,
+body[data-mode="draft"] .badge,
+body[data-mode="draft"] .summary .lbl,
+body[data-mode="draft"] .tape{ text-shadow:var(--ink-bleed); }
+
+/* 纸面脏点 + 一处淡咖啡渍：::after 置于纹理之上、正文之下(z-index:-1，不动子元素) */
+body[data-mode="draft"] .page::after{
+  content:""; position:absolute; inset:0; pointer-events:none; z-index:-1;
+  background-repeat:no-repeat;
+  background-image:
+    radial-gradient(circle at 78% 16%,
+        rgba(150,98,46,.16) 0, rgba(150,98,46,.10) 5.5mm, rgba(150,98,46,.04) 9mm,
+        rgba(150,98,46,.10) 11mm, rgba(150,98,46,0) 13mm),
+    radial-gradient(circle at 12% 84%, rgba(43,51,64,.20) 0 .5mm, transparent .9mm),
+    radial-gradient(circle at 22% 38%, rgba(43,51,64,.14) 0 .4mm, transparent .7mm),
+    radial-gradient(circle at 64% 72%, rgba(43,51,64,.12) 0 .35mm, transparent .6mm),
+    radial-gradient(circle at 88% 58%, rgba(210,75,62,.14) 0 .4mm, transparent .7mm),
+    radial-gradient(circle at 40% 9%,  rgba(43,51,64,.10) 0 .35mm, transparent .6mm),
+    radial-gradient(circle at 6% 52%,  rgba(43,51,64,.12) 0 .4mm, transparent .7mm);
+}
+
+/* 块容器小角度旋转 + 微位移（nth 轮换，避免规律感） */
+body[data-mode="draft"] section, body[data-mode="draft"] .sketch-box,
+body[data-mode="draft"] .sticky, body[data-mode="draft"] .badge,
+body[data-mode="draft"] .card, body[data-mode="draft"] .branch,
+body[data-mode="draft"] .cue{ transition:transform .18s ease; }
+
+body[data-mode="draft"] section:nth-child(4n+1){ transform:rotate(-0.6deg) translate(1px,0); }
+body[data-mode="draft"] section:nth-child(4n+2){ transform:rotate(0.7deg) translate(-1px,1px); }
+body[data-mode="draft"] section:nth-child(4n+3){ transform:rotate(-0.4deg) translate(0,1px); }
+body[data-mode="draft"] section:nth-child(4n){ transform:rotate(0.5deg) translate(1px,-1px); }
+
+body[data-mode="draft"] .sketch-box:nth-of-type(5n+1){ transform:rotate(-1.4deg) translate(-1px,1px); }
+body[data-mode="draft"] .sketch-box:nth-of-type(5n+2){ transform:rotate(1.2deg) translate(1px,0); }
+body[data-mode="draft"] .sketch-box:nth-of-type(5n+3){ transform:rotate(-0.8deg) translate(0,-1px); }
+body[data-mode="draft"] .sketch-box:nth-of-type(5n+4){ transform:rotate(1.6deg) translate(-1px,-1px); }
+body[data-mode="draft"] .sketch-box:nth-of-type(5n){ transform:rotate(-1.1deg) translate(1px,1px); }
+body[data-mode="draft"] .sketch-box{
+  border-width:2.6px;
+  border-radius:235px 18px 255px 12px / 16px 245px 14px 235px;
+  box-shadow:0 0 0 .3px rgba(43,51,64,.06);
+}
+
+body[data-mode="draft"] .sticky:nth-of-type(4n+1){ transform:rotate(-2.5deg) translate(0,1px); }
+body[data-mode="draft"] .sticky:nth-of-type(4n+2){ transform:rotate(2.2deg) translate(-1px,0); }
+body[data-mode="draft"] .sticky:nth-of-type(4n+3){ transform:rotate(-1.6deg) translate(1px,1px); }
+body[data-mode="draft"] .sticky:nth-of-type(4n){ transform:rotate(1.9deg) translate(-1px,-1px); }
+body[data-mode="draft"] .sticky{ box-shadow:1px 3px 8px rgba(0,0,0,.18); }
+
+body[data-mode="draft"] .badge:nth-of-type(3n+1){ transform:rotate(-2.3deg); }
+body[data-mode="draft"] .badge:nth-of-type(3n+2){ transform:rotate(2.4deg); }
+body[data-mode="draft"] .badge:nth-of-type(3n){ transform:rotate(-1.2deg); }
+body[data-mode="draft"] .badge{ border-radius:62% 38% 52% 48% / 45% 58% 42% 55%; }
+
+body[data-mode="draft"] .card:nth-of-type(3n+1),
+body[data-mode="draft"] .branch:nth-of-type(3n+1){ transform:rotate(-1.3deg) translate(1px,0); }
+body[data-mode="draft"] .card:nth-of-type(3n+2),
+body[data-mode="draft"] .branch:nth-of-type(3n+2){ transform:rotate(1.1deg) translate(-1px,1px); }
+body[data-mode="draft"] .card:nth-of-type(3n),
+body[data-mode="draft"] .branch:nth-of-type(3n){ transform:rotate(-0.7deg) translate(0,-1px); }
+
+/* 标题基线抖动 + 字距不均（只作用标题，不碰正文） */
+body[data-mode="draft"] .head .title{ letter-spacing:.012em; transform:rotate(-0.5deg) skewX(-1.2deg); }
+body[data-mode="draft"] .s-head, body[data-mode="draft"] .b-head{ letter-spacing:.018em; }
+body[data-mode="draft"] .s-head:nth-of-type(2n){ transform:translateY(.6px) rotate(-0.6deg); }
+body[data-mode="draft"] .s-head:nth-of-type(2n+1){ transform:translateY(-.4px) rotate(0.5deg); }
+body[data-mode="draft"] .points li:nth-child(3n+1){ margin-left:1px; }
+body[data-mode="draft"] .points li:nth-child(3n+2){ margin-left:3px; }
+body[data-mode="draft"] .points li::before{ display:inline-block; transform:rotate(-8deg); }
+
+/* 荧光笔 / 下划线更歪（手抖涂画感） */
+body[data-mode="draft"] .hl{
+  transform:skewX(-3deg) rotate(-0.6deg); padding:0 .22em 0 .1em;
+  background:linear-gradient(100deg, transparent 0, var(--hl) 4%, var(--hl) 95%, transparent 100%);
+  border-radius:.2em .35em .25em .4em;
+}
+body[data-mode="draft"] .hl.pink{ background:linear-gradient(100deg, transparent 0, var(--hl-pink) 4%, var(--hl-pink) 95%, transparent 100%); }
+body[data-mode="draft"] .hl.mint{ background:linear-gradient(100deg, transparent 0, var(--hl-mint) 4%, var(--hl-mint) 95%, transparent 100%); }
+body[data-mode="draft"] .uline{ transform:rotate(-0.5deg); display:inline-block; }
+body[data-mode="draft"] .uline.wave{ transform:rotate(-0.4deg) skewX(-2deg); text-decoration-thickness:1.6px; }
+
+/* 手绘划掉 .strike（草稿专属：改主意时随手一划） */
+body[data-mode="draft"] .strike{ position:relative; color:var(--ink-soft); text-decoration:none; }
+body[data-mode="draft"] .strike::after{
+  content:""; position:absolute; left:-2%; right:-2%; top:54%; height:2px;
+  background:linear-gradient(92deg, transparent 0, var(--red) 6%, var(--red) 94%, transparent 100%);
+  transform:rotate(-2.2deg) skewX(-6deg); transform-origin:left center;
+  box-shadow:0 .3px .4px rgba(210,75,62,.25); pointer-events:none;
+}
+body[data-mode="draft"] .strike.twice::before{
+  content:""; position:absolute; left:0; right:-3%; top:42%; height:1.4px;
+  background:linear-gradient(88deg, transparent 0, var(--red) 8%, var(--red) 90%, transparent 100%);
+  transform:rotate(1.6deg); opacity:.7; pointer-events:none;
+}
+
+/* 分割线 / 胶带 / 总结：草稿态更随意 */
+body[data-mode="draft"] .divider{ transform:rotate(-0.7deg); opacity:.8; }
+body[data-mode="draft"] .tape:nth-of-type(2n){ transform:rotate(2deg) translate(1px,0); }
+body[data-mode="draft"] .tape:nth-of-type(2n+1){ transform:rotate(-2.2deg) translate(-1px,0); }
+body[data-mode="draft"] .summary{ transform:rotate(-1.6deg) translate(0,1px); }
+body[data-mode="draft"] .summary-band{ transform:rotate(0.6deg); }
+
+/* 打印安全：整页 0.35deg 归零防贴边；块级小旋转保留；装饰强制打印 */
+@media print{
+  body[data-mode="draft"] .page{ transform:none; }
+  body[data-mode="draft"] .page::after,
+  body[data-mode="draft"] .hl,
+  body[data-mode="draft"] .strike::after,
+  body[data-mode="draft"] .strike.twice::before{
+    -webkit-print-color-adjust:exact !important; print-color-adjust:exact !important;
+  }
+}
+
+/* ============================================================
+   工具栏（仅屏幕，打印隐藏）
+   ============================================================ */
+.toolbar{
+  position:fixed; top:14px; left:50%; transform:translateX(-50%);
+  z-index:50; display:flex; gap:8px; align-items:center;
+  background:#2b3340; color:#fbf9f3; padding:8px 12px; border-radius:999px;
+  box-shadow:0 6px 22px rgba(0,0,0,.28); font-family:system-ui,sans-serif;
+  font-size:13px;
+}
+.toolbar button{
+  font:inherit; color:inherit; background:rgba(255,255,255,.12);
+  border:1px solid rgba(255,255,255,.18); border-radius:999px;
+  padding:5px 11px; cursor:pointer; white-space:nowrap;
+}
+.toolbar button:hover{ background:rgba(255,255,255,.24); }
+.toolbar .print{ background:#d24b3e; border-color:#d24b3e; font-weight:700; }
+.toolbar .sep{ width:1px; height:18px; background:rgba(255,255,255,.22); }
+.toolbar .label{ opacity:.7; }
+/* 一页内提示 */
+.fit-warn{ display:none; background:#f0b429; color:#3a2c00; font-weight:700;
+  padding:5px 11px; border-radius:999px; }
+html.overflow .fit-warn{ display:inline-block; }
+html.overflow .fit-ok{ display:none; }
+.fit-ok{ background:rgba(120,222,170,.25); padding:5px 11px; border-radius:999px; }
+
+/* ============================================================
+   打印态：所见即所打，移除屏幕装饰
+   ============================================================ */
+@page{ size:A4 portrait; margin:0; }
+@media print{
+  html,body{ background:#fff; padding:0; margin:0; }
+  .page{ box-shadow:none; margin:0; }
+  .no-print{ display:none !important; }
+  /* 强制打印背景纹理 / 荧光笔 / 墨色 */
+  *{ -webkit-print-color-adjust:exact !important; print-color-adjust:exact !important; }
+  .card, .sketch-box, .sticky, section{ break-inside:avoid; }
+}
+
+/* ============================================================
+   ↓↓↓ 以下是「费曼讲解」专属版式（可改） ↓↓↓
+   ============================================================ */
+.head{ display:flex; justify-content:space-between; align-items:flex-end;
+  border-bottom:2.4px solid var(--ink); padding-bottom:8px; margin-bottom:14px; }
+.head .title{ font-family:'Zhi Mang Xing','Caveat',cursive;
+  font-size:3.1rem; line-height:1.05; margin:0; }
+.head .meta{ text-align:right; color:var(--pencil); font-size:.95rem; line-height:1.4; }
+.lead{ font-size:1.18rem; color:var(--ink-soft); margin:0 0 14px; }
+
+section{ margin-bottom:13px; }
+.s-head{ display:flex; align-items:center; gap:.5em; margin:0 0 7px;
+  font-family:'Zhi Mang Xing','Caveat',cursive; font-size:1.5rem; }
+
+.points{ list-style:none; margin:0; padding:0; }
+.points li{ position:relative; padding-left:1.7em; margin:.34em 0; }
+.points li::before{ content:"✓"; position:absolute; left:0; color:var(--blue);
+  font-weight:700; }
+
+.gap-box{ border:2.4px dashed var(--red); border-radius:225px 14px 255px 14px/14px 255px 14px 225px;
+  padding:.6em 1em; background:rgba(210,75,62,.05); }
+
+.summary{ margin-top:6px; display:flex; gap:.7em; align-items:center;
+  background:#fff6a8; padding:.85em 1.1em; box-shadow:1px 2px 6px rgba(0,0,0,.12);
+  transform:rotate(-.5deg); }
+.summary .lbl{ font-family:'Caveat',cursive; font-size:1.5rem; color:var(--red);
+  flex:0 0 auto; }
+.summary .txt{ font-size:1.18rem; }
+
+.footer-credit{ position:absolute; bottom:7mm; right:16mm; color:var(--pencil);
+  font-size:.8rem; font-family:system-ui,sans-serif; }
+.footer-credit a{ color:var(--pencil); }
+</style>
+</head>
+
+<body data-paper="grid">
+
+<!-- 工具栏（打印时隐藏） -->
+<div class="toolbar no-print">
+  <button class="print" onclick="window.print()">🖨 打印 · 导出 PDF</button>
+  <span class="sep"></span>
+  <span class="label">纸张</span>
+  <button onclick="setPaper('grid')">方格</button>
+  <button onclick="setPaper('dots')">点阵</button>
+  <button onclick="setPaper('lines')">横线</button>
+  <button onclick="setPaper('blank')">空白</button>
+  <span class="sep"></span>
+  <button onclick="nudge(-1)">A−</button>
+  <button onclick="nudge(1)">A+</button>
+  <span class="sep"></span>
+  <span class="label">字体</span>
+  <button onclick="setFont('default')">默认</button>
+  <button onclick="setFont('jinglei')">静蕾</button>
+  <button onclick="toggleDraft()">✍️ 草稿感</button>
+  <span class="sep"></span>
+  <span class="fit-ok">✓ 一页</span>
+  <span class="fit-warn">⚠ 内容超出一页，请精简</span>
+</div>
+
+<!-- ============ A4 纸 ============ -->
+<div class="page">
+
+  <!-- ★内容槽：标题区 -->
+  <div class="head">
+    <h1 class="title">闭包 Closure</h1>
+    <div class="meta">费曼讲解<br>FEYNMAN ONE-PAGER<br>2026·06</div>
+  </div>
+  <p class="lead">用最笨的大白话，把「闭包」讲到我妈也能听懂。</p>
+
+  <!-- ★内容槽：① 这是什么 -->
+  <section>
+    <div class="s-head"><span class="badge">1</span> 这是什么？（一句话）</div>
+    <div class="sketch-box">
+      函数<span class="hl">记住了它出生的地方</span>。哪怕离开了那个房间，它依然能拿到房间里的东西 ——
+      <span class="red">这就是闭包</span>：一个函数 + 它能访问的外层变量。
+    </div>
+  </section>
+
+  <!-- ★内容槽：② 像什么（类比） -->
+  <section>
+    <div class="s-head"><span class="badge blue">2</span> 像什么？（类比）</div>
+    <p style="margin:.2em 0;">像你出门时<span class="hl mint">随身带的背包</span>。背包里装着家里拿的东西，
+    走到天涯海角，伸手进背包还是能掏出来。函数就是那个人，<span class="uline">背包就是闭包</span>。</p>
+  </section>
+
+  <!-- ★内容槽：③ 关键要点 -->
+  <section>
+    <div class="s-head"><span class="badge ink">3</span> 关键要点</div>
+    <ul class="points">
+      <li>内层函数引用了外层函数的变量，外层执行完，变量<span class="hl">也不会被回收</span>。</li>
+      <li>每次调用外层函数，都会生成<span class="blue">一个全新的背包</span>（独立作用域）。</li>
+      <li>常见用途：数据私有化、函数工厂、回调里记住状态、防抖节流。</li>
+    </ul>
+  </section>
+
+  <!-- ★内容槽：④ 卡壳的地方（红批，写下还没懂的） -->
+  <section>
+    <div class="s-head"><span class="badge">?</span> 我还卡在哪？</div>
+    <div class="gap-box">
+      <span class="red">？</span> 闭包到底会不会造成内存泄漏？什么时候该手动 <code>= null</code> 解除引用？
+      —— <span class="soft">下一张纸专门讲这个。</span>
+    </div>
+  </section>
+
+  <!-- ★内容槽：一句话总结 -->
+  <div class="summary">
+    <span class="lbl">总结</span>
+    <span class="txt">闭包 = <b>函数</b> 背着 <b>它能看到的外层变量</b> 一起走。</span>
+  </div>
+
+  <!-- 制作人（可删） -->
+  <div class="footer-credit no-print-hint">墨 · Sumi ｜
+    <a href="dingtalk://dingtalkclient/action/sendmsg?dingtalk_id=fzrwa7z" title="钉钉联系五灵">五灵</a>
+  </div>
+</div>
+
+<script>
+/* 换纸张 */
+function setPaper(p){ document.body.dataset.paper = p; checkFit(); }
+
+/* 切换字体：default(默认手写) / jinglei(徐静蕾，需本机已装方正静蕾，否则回退手写体) */
+function setFont(f){ if(f==='default'){ delete document.body.dataset.font; } else { document.body.dataset.font = f; } checkFit(); }
+
+/* 切换草稿感（随手乱写排版） */
+function toggleDraft(){ var b=document.body; if(b.dataset.mode==='draft'){ delete b.dataset.mode; } else { b.dataset.mode='draft'; } checkFit(); }
+
+/* 字号微调 */
+var _fs = 15.5;
+function nudge(d){
+  _fs = Math.min(19, Math.max(13, _fs + d*0.7));
+  document.querySelector('.page').style.fontSize = _fs + 'px';
+  checkFit();
+}
+
+/* 一页守卫：内容超过一张 A4 时提示（仅屏幕） */
+function checkFit(){
+  var page = document.querySelector('.page');
+  var A4 = 297 * 96 / 25.4;               // 297mm -> px
+  document.documentElement.classList.toggle('overflow', page.offsetHeight > A4 + 2);
+}
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(checkFit);
+window.addEventListener('load', checkFit);
+window.addEventListener('resize', checkFit);
+</script>
+</body>
+</html>
