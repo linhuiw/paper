@@ -1,20 +1,20 @@
 <!DOCTYPE html>
 <!--
-  墨 · Sumi 模板 —— 康奈尔笔记 (cornell)
+  纸 · Paper 模板 —— 速查表 / 知识卡 (cheatsheet)
   ─────────────────────────────────────────────────────────────
   用法：
   1. 复制本文件到 src/notes/<标题>.html
   2. 只改 <body> 里标了 “★内容槽” 的地方，<style> 与 <script> 原样保留
-  3. 换纸张样式：改 <body data-paper="lines"> 的值 → grid | dots | lines | blank（横线纸最像康奈尔笔记本）
+  3. 换纸张样式：改 <body data-paper="grid"> 的值 → grid | dots | lines | blank
   4. 打开后点工具栏「🖨 打印·导出 PDF」，在打印对话框勾选「背景图形 / Background graphics」
   打印要点：所见即所打 (210×297mm)，内容务必落在一页内（超出时工具栏会出现 ⚠ 提示）。
-  康奈尔结构：左「线索栏」写关键词/问题（红笔提问），右「笔记栏」写详细答案，底部「总结」一两句话收口。
+  本模板为「速查表 / 知识卡」版式：双栏紧凑知识卡，适合一页纸参考手册。
 -->
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>康奈尔笔记 · 一页纸</title>
+<title>速查表 · 一页纸</title>
 
 <!-- 手写字体：国内可访问的 loli.net 镜像（中文 Ma Shan Zheng / Zhi Mang Xing，英文 Kalam / Caveat） -->
 <link rel="preconnect" href="https://fonts.loli.net">
@@ -23,7 +23,7 @@
 
 <style>
 /* ============================================================
-   墨 · Sumi —— 共享设计系统（四个模板通用，请原样保留）
+   纸 · Paper —— 共享设计系统（四个模板通用，请原样保留）
    ============================================================ */
 :root{
   /* 墨色板书配色 */
@@ -354,54 +354,54 @@ html.overflow .fit-ok{ display:none; }
 }
 
 /* ============================================================
-   ↓↓↓ 以下是「康奈尔笔记」专属版式（可改） ↓↓↓
+   ↓↓↓ 以下是「速查表 / 知识卡」专属版式（可改） ↓↓↓
    ============================================================ */
 .head{ display:flex; justify-content:space-between; align-items:flex-end;
-  border-bottom:2.4px solid var(--ink); padding-bottom:8px; margin-bottom:12px; }
+  border-bottom:2.4px solid var(--ink); padding-bottom:8px; margin-bottom:10px; }
 .head .title{ font-family:'Zhi Mang Xing','Caveat',cursive;
   font-size:3.1rem; line-height:1.05; margin:0; }
 .head .meta{ text-align:right; color:var(--pencil); font-size:.95rem; line-height:1.4; }
-.lead{ font-size:1.15rem; color:var(--ink-soft); margin:0 0 14px; }
+.lead{ font-size:1.08rem; color:var(--ink-soft); margin:0 0 12px; }
 
-/* ---- 康奈尔三区：线索栏 + 笔记栏 + 总结带 ---- */
-.cornell{ display:grid; grid-template-columns:30% 1fr; gap:0;
-  border-top:2.4px solid var(--ink); padding-top:12px; }
+/* ---------- 双栏知识卡网格 ---------- */
+.cards{ column-count:2; column-gap:14px; margin-top:10px; }
+.card{ break-inside:avoid; margin:0 0 12px;
+  border:2.2px solid var(--ink);
+  border-radius:225px 14px 255px 14px/14px 255px 14px 225px;
+  padding:.5em .85em .65em; background:rgba(255,255,255,.32); }
+.card.red{ border-color:var(--red); }
+.card.blue{ border-color:var(--blue); }
+.card h3{ margin:.05em 0 .4em;
+  font-family:'Zhi Mang Xing','Caveat',cursive; font-size:1.32rem;
+  display:flex; align-items:center; gap:.4em; }
 
-/* 线索栏（左 ~30%）：红笔关键词 / 提问，用来唤起回忆 */
-.cue{ border-right:2.4px dashed var(--red); padding:0 16px 0 0; }
-.cue .row{ margin:0 0 14px; }
-.cue h3{ margin:.1em 0 .25em; font-family:'Zhi Mang Xing','Caveat',cursive;
-  font-size:1.32rem; line-height:1.15; color:var(--red);
-  display:flex; align-items:baseline; gap:.4em; }
-.cue .q{ display:block; color:var(--ink-soft); font-size:.95rem; line-height:1.35;
-  margin-top:.1em; }
-.cue .tag{ display:inline-block; margin:.2em .3em 0 0; }
+/* 卡内紧凑列表：去掉项目符号缩进，紧贴排版 */
+.card .points{ list-style:none; margin:0; padding:0; }
+.card .points li{ position:relative; padding-left:1.25em; margin:.2em 0;
+  line-height:1.42; }
+.card .points li::before{ content:"›"; position:absolute; left:0;
+  color:var(--blue); font-weight:700; }
 
-/* 笔记栏（右 ~70%）：详细答案 */
-.notes{ padding:0 0 0 18px; }
-.notes .row{ margin:0 0 12px; }
-.notes .row:last-child{ margin-bottom:0; }
-.notes p{ margin:.2em 0; }
+/* 属性 → 取值 双列迷你表 */
+.kv{ display:grid; grid-template-columns:auto 1fr; gap:.18em .6em;
+  align-items:baseline; margin:.15em 0; }
+.kv .k{ color:var(--ink-soft); white-space:nowrap; }
+.kv code{ white-space:nowrap; }
 
-.points{ list-style:none; margin:.15em 0; padding:0; }
-.points li{ position:relative; padding-left:1.6em; margin:.3em 0; }
-.points li::before{ content:"✓"; position:absolute; left:0; color:var(--blue);
-  font-weight:700; }
+.card code{ font-size:.8em; }
+.card pre{ font-size:.76em; margin:.3em 0; }
 
-/* 总结带（底部满宽）：一两句话收口 */
-.summary-band{ margin-top:14px; border-top:2.4px solid var(--ink); padding-top:10px;
-  display:flex; gap:.7em; align-items:flex-start; }
-.summary-band .lbl{ font-family:'Caveat',cursive; font-size:1.5rem; color:var(--red);
-  flex:0 0 auto; }
-.summary-band .txt{ font-size:1.12rem; line-height:1.5; }
-
-.footer-credit{ position:absolute; bottom:7mm; right:16mm; color:var(--pencil);
-  font-size:.8rem; font-family:system-ui,sans-serif; }
-.footer-credit a{ color:var(--pencil); }
+/* 口诀卡：便利贴风格，跨双栏不分割 */
+.mantra{ break-inside:avoid; margin:0 0 0;
+  background:#fff6a8; padding:.7em 1em;
+  box-shadow:1px 2px 6px rgba(0,0,0,.12); transform:rotate(-.5deg); }
+.mantra h3{ margin:0 0 .25em; font-family:'Zhi Mang Xing','Caveat',cursive;
+  font-size:1.3rem; color:var(--red); display:flex; align-items:center; gap:.4em; }
+.mantra p{ margin:.1em 0; font-size:1.05rem; line-height:1.5; }
 </style>
 </head>
 
-<body data-paper="lines">
+<body data-paper="grid">
 
 <!-- 工具栏（打印时隐藏） -->
 <div class="toolbar no-print">
@@ -430,87 +430,89 @@ html.overflow .fit-ok{ display:none; }
 
   <!-- ★内容槽：标题区 -->
   <div class="head">
-    <h1 class="title">HTTP 缓存机制</h1>
-    <div class="meta">康奈尔笔记<br>CORNELL NOTES<br>2026·06</div>
+    <h1 class="title">Flexbox 速查表</h1>
+    <div class="meta">速查表<br>CHEAT SHEET<br>2026·06</div>
   </div>
-  <p class="lead">浏览器拿到一个资源后，下次还要不要重新下？这张纸把缓存的来龙去脉讲清。</p>
+  <p class="lead">弹性盒布局一页纸：容器属性 · 子项属性 · 常用配方 · 记忆口诀。</p>
 
-  <!-- ★内容槽：康奈尔双栏主体（左线索 + 右笔记，逐行对齐） -->
-  <div class="cornell">
+  <!-- ★内容槽：双栏知识卡 -->
+  <div class="cards">
 
-    <!-- 线索栏：红笔关键词 / 提问 -->
-    <div class="cue">
-      <div class="row">
-        <h3><span class="badge">?</span> 为什么要缓存？</h3>
-        <span class="q">省带宽、降延迟、减服务器压力。</span>
+    <!-- 卡 1：容器·主轴 -->
+    <div class="card">
+      <h3><span class="badge">1</span> 容器 · 主轴</h3>
+      <div class="kv">
+        <span class="k">开启</span><span><code>display:flex</code></span>
+        <span class="k">方向</span><span><code>flex-direction:</code> <span class="hl">row</span>｜column｜row-reverse</span>
+        <span class="k">主轴对齐</span><span><code>justify-content:</code></span>
       </div>
-      <div class="row">
-        <h3>强缓存</h3>
-        <span class="q"><span class="tag"><code>Cache-Control</code></span><span class="tag"><code>Expires</code></span> 命中后还发请求吗？</span>
+      <ul class="points">
+        <li><code>flex-start</code>｜<code>center</code>｜<code>flex-end</code></li>
+        <li><span class="hl">space-between</span>｜<code>space-around</code>｜<code>space-evenly</code></li>
+      </ul>
+    </div>
+
+    <!-- 卡 2：容器·交叉轴 -->
+    <div class="card blue">
+      <h3><span class="badge blue">2</span> 容器 · 交叉轴</h3>
+      <div class="kv">
+        <span class="k">交叉对齐</span><span><code>align-items:</code></span>
       </div>
-      <div class="row">
-        <h3>协商缓存</h3>
-        <span class="q"><span class="tag"><code>ETag</code></span><span class="tag"><code>Last-Modified</code></span> 304 是什么意思？</span>
-      </div>
-      <div class="row">
-        <h3>命中顺序？</h3>
-        <span class="q">先看谁、再看谁、最后才真请求？</span>
-      </div>
-      <div class="row">
-        <h3>实战配置？</h3>
-        <span class="q">HTML 和带 hash 的静态资源，缓存策略一样吗？</span>
+      <ul class="points">
+        <li><span class="hl mint">stretch</span>（默认）｜<code>center</code>｜<code>baseline</code></li>
+        <li><code>flex-start</code>｜<code>flex-end</code></li>
+      </ul>
+      <div class="kv">
+        <span class="k">换行</span><span><code>flex-wrap:</code> nowrap｜<span class="hl">wrap</span></span>
+        <span class="k">多行对齐</span><span><code>align-content</code>（仅多行生效）</span>
       </div>
     </div>
 
-    <!-- 笔记栏：详细答案 -->
-    <div class="notes">
-      <div class="row">
-        <p>缓存的本质是<span class="hl">少发请求、少传字节</span>。浏览器把资源连同一组「保质期 / 指纹」信息一起存到本地，下次按规则决定要不要复用。</p>
+    <!-- 卡 3：子项属性 -->
+    <div class="card">
+      <h3><span class="badge ink">3</span> 子项 Item</h3>
+      <div class="kv">
+        <span class="k">放大</span><span><code>flex-grow</code> 剩余空间占比</span>
+        <span class="k">收缩</span><span><code>flex-shrink</code> 溢出收缩比</span>
+        <span class="k">基准</span><span><code>flex-basis</code> 初始尺寸</span>
+        <span class="k">简写</span><span><span class="hl">flex:1</span> = <code>1 1 0</code></span>
+        <span class="k">单项对齐</span><span><code>align-self</code> 覆盖交叉轴</span>
+        <span class="k">排序</span><span><code>order</code> 越小越靠前</span>
       </div>
+    </div>
 
-      <div class="row">
-        <p><b class="red">强缓存</b>：在有效期内，浏览器<span class="hl">直接用本地副本，根本不发请求</span>（Network 显示 <code>from disk cache</code>）。响应头里：</p>
-        <pre>Cache-Control: max-age=31536000
-Expires: Wed, 21 Oct 2026 07:28:00 GMT</pre>
-        <p class="soft" style="font-size:.92rem;"><code>Cache-Control</code> 优先级高于老的 <code>Expires</code>。</p>
-      </div>
+    <!-- 卡 4：居中三连 -->
+    <div class="card red">
+      <h3><span class="badge">★</span> 居中三连</h3>
+      <p style="margin:.15em 0 .35em;"><span class="uline">水平 + 垂直完美居中</span>：</p>
+<pre>.box {
+  display: flex;
+  justify-content: center; /* 水平 */
+  align-items: center;     /* 垂直 */
+}</pre>
+    </div>
 
-      <div class="row">
-        <p><b class="red">协商缓存</b>：强缓存过期后，浏览器<span class="hl mint">仍发请求</span>，但带上指纹问服务器「变了没」：</p>
-        <pre>If-None-Match: "abc123"        ← 对应 ETag
-If-Modified-Since: Wed, 21...  ← 对应 Last-Modified</pre>
-        <p>没变 → 返回 <code>304 Not Modified</code>，<span class="uline">不传 body，直接用本地</span>；变了 → 返回 <code>200</code> + 新内容。</p>
-      </div>
+    <!-- 卡 5：常用配方 -->
+    <div class="card">
+      <h3><span class="badge blue">4</span> 常用配方</h3>
+      <ul class="points">
+        <li>两端对齐 → <code>justify-content:<span class="red">space-between</span></code></li>
+        <li>子项等分 → 每项 <span class="hl">flex:1</span></li>
+        <li>单项推到最右 → <code>margin-left:<span class="blue">auto</span></code></li>
+        <li>竖向排列 → <code>flex-direction:column</code></li>
+        <li>项间留白 → 容器 <code>gap:12px</code></li>
+      </ul>
+    </div>
 
-      <div class="row">
-        <p><b class="red">命中顺序</b>：</p>
-        <ul class="points">
-          <li>先查<b>强缓存</b> → 命中就直接用，零请求。</li>
-          <li>未命中 → 走<b>协商缓存</b>，发请求换 304 / 200。</li>
-          <li>都没有 → 才是一次<b>真正的网络请求</b>。</li>
-        </ul>
-      </div>
-
-      <div class="row">
-        <div class="sketch-box red" style="padding:.45em .9em;">
-          <b>实战</b>：入口 <code>HTML</code> 用 <span class="hl pink">no-cache</span>（每次协商，保证拿到最新）；带 hash 的 <code>JS/CSS</code> 用 <code>max-age=31536000, immutable</code> 长期强缓存——内容变了文件名（hash）就变，天然不冲突。
-        </div>
-      </div>
+    <!-- 卡 6：记忆口诀（便利贴，压在双栏底部） -->
+    <div class="mantra">
+      <h3>🖍 口诀</h3>
+      <p>主轴 <span class="hl">justify-content</span>，交叉轴 <span class="hl mint">align-items</span>。</p>
+      <p><code>flex:1</code> 抢空间，<code>margin:auto</code> 推到边。</p>
     </div>
 
   </div>
 
-  <!-- ★内容槽：总结带（满宽收口） -->
-  <div class="summary-band">
-    <span class="lbl">总结</span>
-    <span class="txt"><b class="red">强缓存比快慢、协商缓存比新旧</b>：先用强缓存零请求，过期再协商换 304。
-    <b>hash 文件长缓存、入口 HTML 不缓存</b>，是兼顾性能与更新的黄金组合。</span>
-  </div>
-
-  <!-- 制作人（可删） -->
-  <div class="footer-credit no-print-hint">墨 · Sumi ｜
-    <a href="dingtalk://dingtalkclient/action/sendmsg?dingtalk_id=fzrwa7z" title="钉钉联系五灵">五灵</a>
-  </div>
 </div>
 
 <script>
@@ -538,6 +540,8 @@ function checkFit(){
   document.documentElement.classList.toggle('overflow', page.offsetHeight > A4 + 2);
 }
 if (document.fonts && document.fonts.ready) document.fonts.ready.then(checkFit);
+/* 字体晚到（swap / 本机静蕾）会改变排版高度，加载完成后复检一次，让一页守卫诚实 */
+if (document.fonts && document.fonts.addEventListener) document.fonts.addEventListener('loadingdone', checkFit);
 window.addEventListener('load', checkFit);
 window.addEventListener('resize', checkFit);
 </script>

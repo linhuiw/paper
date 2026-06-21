@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <!--
-  墨 · Sumi 模板 —— 思维速记 / 概念图 (mindmap)
+  纸 · Paper 模板 —— 思维速记 / 概念图 (mindmap)
   ─────────────────────────────────────────────────────────────
   用法：
   1. 复制本文件到 src/notes/<标题>.html
@@ -22,7 +22,7 @@
 
 <style>
 /* ============================================================
-   墨 · Sumi —— 共享设计系统（四个模板通用，请原样保留）
+   纸 · Paper —— 共享设计系统（四个模板通用，请原样保留）
    ============================================================ */
 :root{
   /* 墨色板书配色 */
@@ -405,10 +405,6 @@ html.overflow .fit-ok{ display:none; }
 /* 底部说明 */
 .foot-note{ margin-top:8px; text-align:center; color:var(--pencil);
   font-size:.92rem; }
-
-.footer-credit{ position:absolute; bottom:7mm; right:16mm; color:var(--pencil);
-  font-size:.8rem; font-family:system-ui,sans-serif; }
-.footer-credit a{ color:var(--pencil); }
 </style>
 </head>
 
@@ -534,10 +530,6 @@ html.overflow .fit-ok{ display:none; }
     <div class="foot-note">从中心向外发散，每条支线只记<span class="red">最关键的几个字</span> —— 这是一张图，不是一篇文章。</div>
   </div><!-- /.map -->
 
-  <!-- 制作人（可删） -->
-  <div class="footer-credit no-print-hint">墨 · Sumi ｜
-    <a href="dingtalk://dingtalkclient/action/sendmsg?dingtalk_id=fzrwa7z" title="钉钉联系五灵">五灵</a>
-  </div>
 </div>
 
 <script>
@@ -565,6 +557,8 @@ function checkFit(){
   document.documentElement.classList.toggle('overflow', page.offsetHeight > A4 + 2);
 }
 if (document.fonts && document.fonts.ready) document.fonts.ready.then(checkFit);
+/* 字体晚到（swap / 本机静蕾）会改变排版高度，加载完成后复检一次，让一页守卫诚实 */
+if (document.fonts && document.fonts.addEventListener) document.fonts.addEventListener('loadingdone', checkFit);
 window.addEventListener('load', checkFit);
 window.addEventListener('resize', checkFit);
 </script>
