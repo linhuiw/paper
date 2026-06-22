@@ -10,5 +10,5 @@
     "一页纸", "手写", "板书", "费曼", "康奈尔笔记", "速查表", "思维导图", "打印",
     "handwritten", "one-page", "cheatsheet", "knowledge-sheet"
   ],
-  "skills": "./.claude/skills/"
+  "skills": ["./"]
 }
